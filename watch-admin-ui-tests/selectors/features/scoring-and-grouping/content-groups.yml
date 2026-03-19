@@ -1,0 +1,12 @@
+event priority container: "admin-event-priority"
+section header: &header "header.col-header"
+section headers: *header
+section header list: "Editorial Overrides\nPromoted Events\nPriority Adjustments"
+content groups title: ".col-header h2"
+search by name or id label: ".mat-form-field-infix mat-label"
+table columns titles: ".mat-card-content thead th"
+table columns title list: "DISPLAY TITLE\nSTART (GMT)\nEND (GMT)\nAVAILABLE\nTHRESHOLD\nLAYOUT\n"
+add content group section: "form-container .mat-card "
+input labels: ".mat-card-content .mat-form-field-flex label"
+input labels list: "Display Title (english)\nGroup Type\nSearch\nStart\nEnd\nThreshold\nLayout"
+input checkbox: ".mat-card-content .mat-checkbox-label"

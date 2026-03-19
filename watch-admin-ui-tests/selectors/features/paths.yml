@@ -1,0 +1,7 @@
+event priority path: "#/events/priority"
+catalog platforms path: "#/platforms/catalog"
+platform management page: "#/platforms/management/page"
+platform page: "#/platforms/management"
+platform catalog manage regex path: "#/platforms/catalog/[a-f0-9-]+/manage/[a-f0-9-]+"
+content reference usages regex path: "#/platforms/buckets?lookupEntity"
+content reference page path: "#/platforms/content-references"

@@ -1,0 +1,13 @@
+event priority container: "admin-event-priority"
+section header: &header "header.col-header"
+section headers: *header
+section header list: "Editorial Overrides\nPromoted Events\nPriority Adjustments"
+
+#Tables
+section labels: "(//table)[1]//thead//th"
+section labels list: "LISTING ID\nTITLE\nLEAGUE\nLANGUAGE\nNETWORK\nSTATUS / START (GMT)\n"
+add event button: ".mat-card-content button"
+add event error message: ".mat-card-content pre"
+section dropdown: ".mat-form-field-infix mat-select"
+dropdown options: ".mat-option-text"
+error message: "You cannot add this event.\nThis Listing already appears in an Event Priority section"

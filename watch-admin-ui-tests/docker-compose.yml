@@ -1,0 +1,63 @@
+version: "3.2"
+services:
+  roxas-fire:
+    container_name: roxas-watch-admin
+    image: containerregistry.disney.com/digital/roxas-web:${ROXAS_VERSION:-5.1.0-140a5566-amd64}
+    depends_on:
+      - selenium
+    network_mode: "host"
+    volumes:
+      - type: bind
+        source: ./features
+        target: /app/features
+      - type: bind
+        source: ./wdio.conf.js
+        target: /app/wdio.conf.js
+      - type: bind
+        source: ./screenshots
+        target: /app/screenshots
+      - type: bind
+        source: ./custom
+        target: /app/custom
+      - type: bind
+        source: ./selectors
+        target: /app/selectors
+    environment:
+      - AWS_PROFILE=${AWS_PROFILE}
+      - BASE_URL=${BASE_URL}
+      - QUERY=${QUERY}
+      - CUCUMBER_TAGS=${CUCUMBER_TAGS}
+      - TEST_RESULTS_SERVICE_API_URL=${TEST_RESULTS_SERVICE_API_URL}
+      - TEST_RESULTS_SERVICE_API_PORT=${TEST_RESULTS_SERVICE_API_PORT}
+      - POST_RESULTS_TO_TRS=${POST_RESULTS_TO_TRS}
+      - BUILD_NUMBER=${BUILD_NUMBER}
+      - CSETEST_DEVICE=${CSETEST_DEVICE}
+      - CSETEST_TEST_TYPE=${CSETEST_TEST_TYPE}
+      - CSETEST_PLATFORM=${CSETEST_PLATFORM}
+      - CSETEST_PRODUCT=${CSETEST_PRODUCT}
+      - CSETEST_BROWSER=${CSETEST_BROWSER}
+      - CSETEST_BROWSER_VERSION=${CSETEST_BROWSER_VERSION}
+      - CSETEST_OS=${CSETEST_OS}
+      - CSETEST_OS_VERSION=${CSETEST_OS_VERSION}
+      - CSETEST_BROWSER_RESOLUTION=${CSETEST_BROWSER_RESOLUTION}
+      - CSETEST_ENVIRONMENT=${CSETEST_ENVIRONMENT}
+      - CSETEST_BUILD_URL=${CSETEST_BUILD_URL}
+      - CSETEST_APP_BRANCH=${CSETEST_APP_BRANCH}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME}
+      - AUTHZ_SECRET=${AUTHZ_SECRET}
+      - POST_RESULTS_TO_RP=${POST_RESULTS_TO_RP}
+      - RP_USER_TOKEN=${RP_USER_TOKEN}
+      - RP_SERVICE_API_URL=${RP_SERVICE_API_URL}
+      - USERS_DATA=${USERS_DATA}
+    command: [
+        "
+        npx --unhandled-rejections=strict wdio wdio.conf.js",
+      ]
+
+  selenium:
+    # image: containerregistry.disney.com/digital/selenium-standalone-chrome:latest
+    # if M1 chip
+    image: seleniarm/standalone-chromium:latest
+    shm_size: 2g
+    ports:
+      - "4444:4444"

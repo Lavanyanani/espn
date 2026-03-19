@@ -1,0 +1,13 @@
+
+event priority container: "admin-event-priority"
+section header: &header "header.col-header"
+section headers: *header
+section header list: "Editorial Overrides\nPromoted Events\nPriority Adjustments"
+multicast title: ".col-header h2"
+table columns labels: ".mat-card-content thead th"
+table columns labels list: "TITLE\nCATEGORY ID\nMAX AIRINGS\nMIN SCORE\nBUCKETS\nSTATUS\n"
+add multicast container: ".mat-card mat-card-content:nth-child(2)"
+input labels: ".mat-card-content .mat-form-field-flex label"
+input labels list: "Search by Category ID or Name\nTitle\nMax Airings\nContent Score Threshold\nAdd to Bucket by ID or Name"
+input checkbox: ".mat-card-content .mat-checkbox-label"
+

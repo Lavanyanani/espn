@@ -1,0 +1,31 @@
+event priority container: "admin-event-priority"
+section header: &header "header.col-header"
+section headers: *header
+section header list: "Editorial Overrides\nPromoted Events\nPriority Adjustments"
+
+#Decoupling center section
+decoupling entities table: ".mat-card table"
+decoupling entities row: ".mat-card tbody"
+decoupling table id: ".mat-card tbody td:nth-child(1) div"
+decoupling table title: ".mat-card tbody td:nth-child(2) div"
+decoupling table type: ".mat-card tbody td:nth-child(3) div"
+decoupling table remove button: ".mat-card tbody td:nth-child(4) div"
+section labels: "(//table)[1]//thead//th"
+section labels list: "ID\nTITLE\nTYPE\n"
+
+#Right Section
+add decoupling section: "form-container .mat-card"
+selected type: "mat-select .mat-select-value-text span"
+type dropdown: "mat-form-field mat-select"
+type dropdown options: ".cdk-overlay-pane .mat-select-panel .mat-option .mat-option-text"
+search by name input: "input[placeholder='Search by Name']"
+first option: ".mat-option:first-child"
+league option: "//span[text()=' LEAGUE ']"
+airing id option: "//span[text()='AIRING_ID']"
+sport option: "//span[text()=' SPORT ']"
+add decoupling button: "//span[text()='Add Decoupling']"
+type dropdown options list: "AIRING_ID\nEVENT_ID\nSPORT\nLEAGUE"
+decoupling input label type: "mat-select[placeholder='Type']"
+decoupling input label search by id or title: "input[placeholder='Search by ID or Title']"
+error message: "mat-card-content pre"
+error message text: "You cannot add this decoupling.\nThis Listing already appears in the decoupling section."
